@@ -1,0 +1,292 @@
+.sowc-inquiry[hidden] { display: none !important; }
+
+.sowc-inquiry {
+	position: fixed;
+	z-index: 999999;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 12px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.sowc-inquiry__backdrop { position: absolute; inset: 0; background: rgb(17 24 39 / 58%); }
+
+.sowc-inquiry .sowc-inquiry__panel {
+	position: relative;
+	z-index: 1;
+	width: min(440px, calc(100vw - 24px));
+	max-width: 100%;
+	max-height: calc(100vh - 24px);
+	max-height: calc(100dvh - 24px);
+	overflow-x: hidden;
+	overflow-y: auto;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 24px;
+	border: 0;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 24px 70px rgb(17 24 39 / 28%);
+	color: #1f2937;
+	text-align: left;
+}
+
+.sowc-inquiry .sowc-inquiry__panel h2 {
+	margin: 0 42px 18px 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #1f2937;
+	font: 700 21px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	letter-spacing: normal;
+	text-align: left;
+	text-transform: none;
+}
+
+.sowc-inquiry .sowc-inquiry__close {
+	position: sticky;
+	z-index: 2;
+	top: 0;
+	float: right;
+	display: grid;
+	place-items: center;
+	width: 36px;
+	min-width: 36px;
+	height: 36px;
+	min-height: 36px;
+	box-sizing: border-box;
+	margin: -12px -12px 0 10px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	appearance: none;
+	background: rgb(255 255 255 / 94%);
+	box-shadow: none;
+	color: #4b5563;
+	font: 300 26px/1 Arial, sans-serif;
+	letter-spacing: normal;
+	text-align: center;
+	text-decoration: none;
+	text-indent: 0;
+	text-shadow: none;
+	text-transform: none;
+	opacity: 1;
+	cursor: pointer;
+	transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.sowc-inquiry .sowc-inquiry__close:hover { border: 0; background: #f3f4f6; box-shadow: none; color: #111827; }
+.sowc-inquiry .sowc-inquiry__close:active { background: #e5e7eb; transform: scale(.95); }
+.sowc-inquiry .sowc-inquiry__close::before,
+.sowc-inquiry .sowc-inquiry__close::after { display: none; content: none; }
+
+.sowc-inquiry .sowc-inquiry__close:focus-visible,
+.sowc-inquiry .sowc-inquiry__choice input:focus-visible + span,
+.sowc-inquiry .sowc-inquiry__submit:focus-visible,
+.sowc-inquiry .sowc-inquiry__note textarea:focus-visible {
+	outline: 3px solid #8b85d0;
+	outline: 3px solid color-mix(in srgb, var(--sowc-accent, #5f56c6) 45%, transparent);
+	outline-offset: 2px;
+}
+
+.sowc-inquiry .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.sowc-inquiry .sowc-inquiry__panel form,
+.sowc-inquiry .sowc-inquiry__panel fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.sowc-inquiry .sowc-inquiry__choices { display: grid; gap: 9px; }
+
+.sowc-inquiry .sowc-inquiry__choice {
+	position: relative;
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: #1f2937;
+	font: 500 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.sowc-inquiry .sowc-inquiry__choice input[type="radio"] {
+	position: absolute;
+	top: 50%;
+	left: 16px;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	transform: translateY(-50%);
+}
+
+.sowc-inquiry .sowc-inquiry__choice span {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 48px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 11px 14px 11px 46px;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	color: #1f2937;
+	transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.sowc-inquiry .sowc-inquiry__choice span::before {
+	position: absolute;
+	top: 50%;
+	left: 15px;
+	width: 18px;
+	height: 18px;
+	box-sizing: border-box;
+	border: 2px solid #9ca3af;
+	border-radius: 50%;
+	background: #fff;
+	content: "";
+	transform: translateY(-50%);
+}
+
+.sowc-inquiry .sowc-inquiry__choice span::after {
+	position: absolute;
+	top: 50%;
+	left: 20px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--sowc-accent, #5f56c6);
+	content: "";
+	opacity: 0;
+	transform: translateY(-50%) scale(.7);
+	transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.sowc-inquiry .sowc-inquiry__choice:hover span { border-color: #9ca3af; background: #f9fafb; }
+
+.sowc-inquiry .sowc-inquiry__choice input:checked + span {
+	border-color: var(--sowc-accent, #5f56c6);
+	background: #f5f3ff;
+	background: color-mix(in srgb, var(--sowc-accent, #5f56c6) 7%, #fff);
+	box-shadow: inset 0 0 0 1px var(--sowc-accent, #5f56c6);
+}
+
+.sowc-inquiry .sowc-inquiry__choice input:checked + span::before { border-color: var(--sowc-accent, #5f56c6); }
+.sowc-inquiry .sowc-inquiry__choice input:checked + span::after { opacity: 1; transform: translateY(-50%) scale(1); }
+
+.sowc-inquiry .sowc-inquiry__note {
+	display: block;
+	margin: 17px 0 0;
+	padding: 0;
+	color: #1f2937;
+	font: 600 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	text-transform: none;
+}
+
+.sowc-inquiry .sowc-inquiry__note textarea {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	min-height: 84px;
+	max-width: 100%;
+	box-sizing: border-box;
+	margin: 7px 0 0;
+	padding: 10px 12px;
+	border: 1px solid #d1d5db;
+	border-radius: 9px;
+	appearance: none;
+	background: #fff;
+	box-shadow: none;
+	color: #111827;
+	font: 400 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	letter-spacing: normal;
+	text-transform: none;
+	opacity: 1;
+	resize: vertical;
+}
+
+.sowc-inquiry .sowc-inquiry__note textarea:focus { border-color: var(--sowc-accent, #5f56c6); box-shadow: none; }
+
+.sowc-inquiry .sowc-inquiry__submit {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	box-sizing: border-box;
+	margin: 18px 0 0;
+	padding: 12px 18px;
+	border: 1px solid var(--sowc-accent, #5f56c6) !important;
+	border-radius: 9px;
+	appearance: none;
+	background: var(--sowc-accent, #5f56c6) !important;
+	box-shadow: none;
+	color: #fff !important;
+	font: 700 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	letter-spacing: normal;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+	text-transform: none;
+	opacity: 1 !important;
+	cursor: pointer;
+	transition: filter 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.sowc-inquiry .sowc-inquiry__submit:hover { filter: brightness(.92); box-shadow: 0 7px 18px rgb(95 86 198 / 22%); }
+.sowc-inquiry .sowc-inquiry__submit:active { filter: brightness(.86); transform: scale(.985); }
+.sowc-inquiry .sowc-inquiry__submit:disabled { filter: grayscale(.65); opacity: .55 !important; cursor: not-allowed; }
+.sowc-inquiry-open { overflow: hidden; }
+
+button.sowc-product-button.sowc-inquiry-trigger {
+	box-sizing: border-box;
+	padding: var(--sowc-inquiry-button-pad-y, 10px) var(--sowc-inquiry-button-pad-x, 17px);
+	border: 1px solid var(--sowc-inquiry-button-border, #5f56c6);
+	border-radius: var(--sowc-inquiry-button-radius, 8px);
+	appearance: none;
+	background: var(--sowc-inquiry-button-bg, #fff);
+	color: var(--sowc-inquiry-button-text, #5f56c6);
+	font: inherit;
+	font-weight: var(--sowc-inquiry-button-weight, 700);
+	letter-spacing: normal;
+	text-transform: none;
+	cursor: pointer;
+}
+
+button.sowc-product-button.sowc-inquiry-trigger:hover {
+	border: 1px solid var(--sowc-inquiry-button-border, #5f56c6);
+	background: var(--sowc-inquiry-button-hover-bg, #5f56c6);
+	color: var(--sowc-inquiry-button-hover-text, #fff);
+}
+
+@media (max-width: 480px) {
+	.sowc-inquiry .sowc-inquiry__panel { padding: 20px 18px; border-radius: 14px; }
+	.sowc-inquiry .sowc-inquiry__close { margin: -8px -8px 0 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sowc-inquiry .sowc-inquiry__close,
+	.sowc-inquiry .sowc-inquiry__choice span,
+	.sowc-inquiry .sowc-inquiry__choice span::after,
+	.sowc-inquiry .sowc-inquiry__submit { transition: none; }
+}
