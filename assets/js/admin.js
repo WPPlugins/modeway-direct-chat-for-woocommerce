@@ -1,6 +1,19 @@
 (function () {
 	'use strict';
 
+	document.querySelectorAll('.mwc-color-control input').forEach(function (input) {
+		var label = input.parentElement.querySelector('[data-mwc-color-value]');
+		input.addEventListener('input', function () {
+			label.textContent = input.value.toUpperCase();
+		});
+	});
+
+	document.querySelectorAll('.mwc-mobile-menu a[href^="#"]').forEach(function (link) {
+		link.addEventListener('click', function () {
+			link.closest('details').open = false;
+		});
+	});
+
 	document.querySelectorAll('[data-mwc-responsive-section]').forEach(function (section) {
 		var buttons = section.querySelectorAll('[data-mwc-device]');
 		var panels = section.querySelectorAll('[data-mwc-device-panel]');

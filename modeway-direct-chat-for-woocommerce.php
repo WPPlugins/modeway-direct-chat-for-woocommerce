@@ -3,7 +3,7 @@
  * Plugin Name:       Modeway Direct Chat for WooCommerce
  * Plugin URI:        https://shipping.modeway.co/
  * Description:       Adds a lightweight, configurable WhatsApp contact button with optional WooCommerce product context.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -32,7 +32,7 @@ require_once SOWC_PLUGIN_DIR . 'includes/class-admin.php';
 require_once SOWC_PLUGIN_DIR . 'includes/class-frontend.php';
 
 /**
- * Starts the plugin after all active plugins are loaded.
+ * Register runtime hooks once WordPress translations are available.
  *
  * @return void
  */
@@ -43,7 +43,7 @@ function sowc_init() {
 
 	SOWC_Frontend::init();
 }
-add_action( 'plugins_loaded', 'sowc_init' );
+add_action( 'init', 'sowc_init' );
 
 /**
  * Adds default settings without overwriting an existing configuration.

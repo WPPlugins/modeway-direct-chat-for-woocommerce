@@ -75,7 +75,7 @@ final class SOWC_Frontend {
 	 * @return void
 	 */
 	public static function prepare_admin( $hook_suffix ) {
-		if ( 'settings_page_' . SOWC_Admin::PAGE_SLUG === $hook_suffix || ! self::has_valid_phone() ) {
+		if ( get_plugin_page_hookname( SOWC_Admin::PAGE_SLUG, 'modeway-store' ) === $hook_suffix || ! self::has_valid_phone() ) {
 			return;
 		}
 

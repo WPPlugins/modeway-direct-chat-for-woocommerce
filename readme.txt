@@ -2,10 +2,10 @@
 Contributors: magicwd
 Tags: woocommerce, whatsapp, product inquiry, pre-sale, customer support
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Privacy Policy: https://shipping.modeway.co/privacy-policy/
@@ -225,7 +225,7 @@ Modeway helps shoppers explain what they need before they reach WhatsApp, while 
 
 1. Upload `modeway-direct-chat-for-woocommerce.zip` through Plugins > Add New > Upload Plugin, or copy the plugin directory to `/wp-content/plugins/`.
 2. Activate Modeway Direct Chat for WooCommerce.
-3. Go to Settings > Modeway Direct Chat.
+3. Go to **Modeway Store > Direct Chat for WooCommerce**.
 4. Enter your WhatsApp phone number including the country code.
 5. Configure floating chat under Chat Settings.
 6. Open Product Inquiry Assistant to enable structured WooCommerce product inquiries.
@@ -324,6 +324,14 @@ Review the [WhatsApp Terms of Service](https://www.whatsapp.com/legal/terms-of-s
 7. Final structured WhatsApp product inquiry as received in WhatsApp, including the selected variation, quantity, price, SKU, stock status, product URL, and automatic rich product preview.
 
 == Changelog ==
+
+= 1.2.0 =
+* Open Direct Chat for WooCommerce from the shared Modeway Store menu in WordPress admin.
+* Updated the Modeway icon in the admin menu and settings panel.
+* Added a Live Demo link next to Settings on the Installed Plugins screen.
+* Existing links to the former Settings submenu redirect to the matching Direct Chat tab.
+* Load translated default settings on the WordPress init hook to avoid early text-domain notices.
+* Tested with WordPress 7.2 and WooCommerce 11.4.1.
 
 = 1.1.0 =
 * Added the optional WooCommerce Product Inquiry Assistant.
